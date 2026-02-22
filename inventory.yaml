@@ -1,0 +1,54 @@
+# Sample device inventory (Nornir-compatible format)
+# Replace with your actual network devices
+
+devices:
+  rtr-edge-01:
+    hostname: 10.0.1.1
+    platform: cisco_ios
+    groups:
+      - edge-routers
+      - dc1
+    connection_options:
+      netconf:
+        port: 830
+    data:
+      site: dc1
+      role: edge
+
+  rtr-edge-02:
+    hostname: 10.0.1.2
+    platform: cisco_ios
+    groups:
+      - edge-routers
+      - dc1
+    connection_options:
+      netconf:
+        port: 830
+    data:
+      site: dc1
+      role: edge
+
+  sw-core-01:
+    hostname: 10.0.2.1
+    platform: cisco_nxos
+    groups:
+      - core-switches
+      - dc1
+    connection_options:
+      nxapi:
+        port: 443
+        transport: https
+    data:
+      site: dc1
+      role: core
+
+  sw-access-01:
+    hostname: 10.0.3.1
+    platform: cisco_ios
+    groups:
+      - access-switches
+      - dc1
+    data:
+      site: dc1
+      role: access
+      floor: 1
